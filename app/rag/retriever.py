@@ -3,15 +3,24 @@ from app.rag.chunker import read_document,split_into_sentences,create_chunks
 from app.rag.embeddings import create_embeddings
 from app.rag.vector_store import create_vector_store
 
-def retrieve(query, index, chunks, k=2):
+def retrieve(query, index, chunks, k=2, distance_threshold=1.20):
     query_embedding = create_embeddings([query])  #convert the question into 384 - dimensional vectors
     query_embedding = np.array(query_embedding,dtype='float32') 
 
     distances, indices = index.search(query_embedding,k)  #asks FAISS : which stored document vectors are closest to this qn?
-
+    print("Distances:",distances)
+    print("Indices:",indices)
     results = []
-    for i in indices[0]:       #convert those numbers back into actual text
-        results.append(chunks[i])
+    for rank, i in enumerate(indices[0]):       #convert those numbers back into actual text
+        print(f"\nRank:{rank + 1}")
+        print(f"\nDistances: {distances[0][rank]}")
+        print(f"\nchunk index:{i}")
+        print(f"\nchunk content:{chunks[i]}")
+        if distances[0][rank]<=distance_threshold:
+            results.append((i,chunks[i]))
+            print("Accepted")
+        else:
+            print("Rejected")
 
     return results
 
