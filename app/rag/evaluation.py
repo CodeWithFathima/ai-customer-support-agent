@@ -23,6 +23,18 @@ evaluation_data = [
     {
         "question": "How long does express delivery take, and will I receive a tracking number?",
         "relevant_chunks": {6, 7}
+    },
+    {
+        "question": "What is the deadline for sending back a purchased item?",
+        "relevant_chunks": {4}
+    },
+    {
+        "question": "Can I return an item if I have already used it?",
+        "relevant_chunks": {4}
+    },
+    {
+        "question": "Where will my refund money be sent?",
+        "relevant_chunks": {5}
     }
 ]
 
