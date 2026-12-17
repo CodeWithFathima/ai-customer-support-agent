@@ -61,7 +61,6 @@ AI-Customer-Support-Agent/
 ## Application Screenshot
 
 ![AI Customer Support Agent Chat Interface](screenshots/chat-interface.png)
-![Chat Interface](screenshots/chat-interface.png)
 
 ## Installation and Setup
 
